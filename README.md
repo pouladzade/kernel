@@ -7,7 +7,7 @@ Kernel tags and macros describe *what* a product must satisfy across architectur
 Publish target: **`github.com/pactia-lang/kernel`** (git remote + semver tags, Go-style).  
 Consume with: `import @pactia/kernel;` in `product.pactia` / package `index.pactia`.
 
-Stack, protocol, surface, and vertical packages live in **[pactia-lang/pactia-io](https://github.com/pactia-lang/pactia-io)** — not in this repo.
+Stack, surface, and vertical packages live in **[pactia-lang/pactia-io](https://github.com/pactia-lang/pactia-io)** — not in this repo.
 
 Part of: [pactia-lang/spec](../spec/docs/packages.md) | [language-spec](../spec/docs/language-spec.md)
 
@@ -19,11 +19,10 @@ Part of: [pactia-lang/spec](../spec/docs/packages.md) | [language-spec](../spec/
 | --- | --- | --- | --- |
 | **Kernel** | `@pactia/kernel` (+ `@pactia/kernel-*`) | [pactia-lang/kernel](https://github.com/pactia-lang/kernel) | Universal structure and engineering intent |
 | **Stack** | `@pactia/*` stack crates | [pactia-lang/pactia-io](https://github.com/pactia-lang/pactia-io) | Platform law — language, framework, CI, deploy defaults |
-| **Protocol** | `@pactia/protocol-*` | [pactia-lang/pactia-io](https://github.com/pactia-lang/pactia-io) | Wire format — REST, gRPC, GraphQL, … |
 | **Vertical** | `@pactia/*` domain patterns | [pactia-lang/pactia-io](https://github.com/pactia-lang/pactia-io) | Payments, catalog, compliance entities, … |
 | **Surface** | `@pactia/surface-*` | [pactia-lang/pactia-io](https://github.com/pactia-lang/pactia-io) | UI framework registration |
 
-Kernel answers **what**. Stack and protocol answer **how**.
+Kernel answers **what**. Stack packages answer **how**.
 
 ---
 
@@ -36,7 +35,7 @@ Kernel answers **what**. Stack and protocol answer **how**.
 5. **Small core, rich satellites** — one mandatory core package; optional `@pactia/kernel-*` slices for depth.
 6. **Source of truth** — `index.pactia` only (`export def`); no generated JSON manifest.
 
-**Inclusion test:** Would a marketplace API, a CLI tool, and a static site generator all plausibly use this tag? If no, it belongs in a stack, protocol, or vertical package.
+**Inclusion test:** Would a marketplace API, a CLI tool, and a static site generator all plausibly use this tag? If no, it belongs in a stack or vertical package.
 
 ---
 
@@ -180,7 +179,7 @@ Kernel tags support graded precision (see [overview](../spec/docs/overview.md)):
 | --- | --- |
 | **0** | Prose only — no kernel import required |
 | **1** | Light tagging — `@api`, `@auth`, `@entity` with partial fields |
-| **2** | Full enforcement — wire fields via protocol import, `@test` / `@must`, `@gate` |
+| **2** | Full enforcement — tag field specs, `@test` / `@must`, `@gate` |
 
 ---
 
@@ -199,7 +198,7 @@ Kernel tags support graded precision (see [overview](../spec/docs/overview.md)):
 Kernel is a normal Pactia library crate:
 
 ```text
-pactia.toml     # Cargo.toml — name, version, kind = "library"
+pactia.toml     # Cargo.toml — name, version, optional description, dependencies
 index.pactia    # lib.rs — export def @… / #… / @@…
 ```
 

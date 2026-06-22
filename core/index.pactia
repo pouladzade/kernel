@@ -12,9 +12,9 @@ export def @pactia in product, module, service, model {
 
   Read each model.json for data intent — entities, enums, relations, state machines, and field markers such as pk, fk, unique, nullable, and pii. Use models to infer persistence shape and validation; do not invent fields that are not declared here.
 
-  Read each service JSON file for behavior — endpoints under @api, auth requirements, inputs and outputs, declared errors, tests, and side effects. This is the primary surface for API design, codegen, and contract checks against protocol packages.
+  Read each service JSON file for behavior — endpoints under @api, auth requirements, inputs and outputs, declared errors, tests, and side effects. This is the primary surface for API design, codegen, and contract checks.
 
-  Tags name intent slots: @api is an operation, @entity is persistent data, @guide is prose policy, and stack or protocol packages add platform-specific fields. Unknown keys are extensions; prefer documented tag semantics over guessing from JSON shape alone.
+  Tags name intent slots: @api is an operation, @entity is persistent data, @guide is prose policy, and stack packages add platform-specific fields. Unknown keys are extensions; prefer documented tag semantics over guessing from JSON shape alone.
 
   Work top-down: workspace, then product, then module, then model and service files together for the feature you are implementing. Cite tag ids and file paths when you explain decisions back to a human. >>
 }
@@ -135,7 +135,7 @@ export def @pii in field {
 // --- service ---
 
 export def @api in service {
-  > Abstract operation exposed by the service — identity, summary, and optional wire details via protocol packages.
+  > Abstract operation exposed by the service — identity, summary, and optional fields such as method and path when you need wire detail.
 }
 
 export def @auth in service {

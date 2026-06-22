@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate-packages:
+    name: validate package sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kernel
+
+      - uses: actions/checkout@v4
+        with:
+          repository: pactia-lang/pactiac
+          path: pactiac
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: pactiac/package-lock.json
+
+      - name: Build pactiac parser
+        working-directory: pactiac
+        run: npm ci && npm run build
+
+      - name: Parse index.pactia files
+        working-directory: pactiac
+        run: |
+          for file in ../kernel/*/index.pactia; do
+            echo "parsing $file"
+            node --import tsx -e "
+              import { readFileSync } from 'node:fs';
+              import { parseSyntaxTree } from './src/passes/parse/recursive-descent-parser.js';
+              const source = readFileSync(process.argv[1], 'utf8');
+              const result = parseSyntaxTree({ source, entryFile: 'index.pactia' });
+              if (result.diagnostics.length > 0) {
+                console.error(result.diagnostics);
+                process.exit(1);
+              }
+            " "$file"
+          done
+
+      - name: Verify manifests exist
+        run: |
+          for pkg in architecture core data engineering governance ops quality; do
+            test -f "kernel/$pkg/pactia.toml"
+            test -f "kernel/$pkg/index.pactia"
+          done
